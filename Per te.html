@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Mesi di Noi ❤️‍🩹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#lock {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+input {
+    padding: 15px;
+    font-size: 1.1em;
+    border-radius: 30px;
+    border: none;
+    outline: none;
+    text-align: center;
+    width: 100%;
+    max-width: 280px;
+    margin-top: 15px;
+}
+
+.error {
+    margin-top: 10px;
+    color: #ffe0e0;
+    font-size: 0.95em;
+}
+
+section {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+section.active {
+    display: flex;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.2em, 7vw, 3em);
+}
+
+p {
+    font-size: clamp(1em, 4.5vw, 1.2em);
+    line-height: 1.6;
+    max-width: 500px;
+}
+
+.counter {
+    font-size: clamp(1.1em, 4.5vw, 1.4em);
+    margin-top: 15px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 40px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    margin-top: 25px;
+    width: 100%;
+    max-width: 300px;
+}
+
+button:active { transform: scale(0.95); }
+
+.heart {
+    position: fixed;
+    animation: float 4s linear infinite;
+    user-select: none;
+    pointer-events: none;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="lock">
+    <h1>Solo per Te ❤️‍🩹</h1>
+    <p>Inserisci la password per continuare</p>
+
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="checkPassword()">Entra 💌</button>
+
+    <div class="error" id="error"></div>
+</div>
+
+<section id="main">
+    <h1>Buon 5° Mese Amore ❤️‍🩹</h1>
+    <p><em>“Solo tu sarai l’unica emozione”</em></p>
+
+    <div class="counter">
+        Siamo insieme da <strong><span id="days"></span></strong> giorni ❤️‍🩹
+    </div>
+
+    <button onclick="showLove()">Clicca qui 💖</button>
+</section>
+
+<section id="love">
+    <h1>5 Mesi di Noi</h1>
+    <p>
+        Cinque mesi di sorrisi, abbracci, risate e amore vero.<br><br>
+        Ogni giorno con te è una cura per il cuore.<br><br>
+        Ti sceglierei sempre.
+    </p>
+
+    <button onclick="startHearts()">Ti amo ❤️‍🩹</button>
+</section>
+
+<script>
+const correctPassword = "Settembre13";
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    if (input === correctPassword) {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("main").classList.add("active");
+    } else {
+        document.getElementById("error").textContent =
+            "Password sbagliata… ma l’amore è quello giusto ❤️‍🩹";
+    }
+}
+
+const startDate = new Date("2025-08-13");
+
+function updateCounter() {
+    const today = new Date();
+    const diffTime = today - startDate;
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    document.getElementById("days").textContent = diffDays;
+}
+updateCounter();
+
+function showLove() {
+    document.getElementById("love").classList.add("active");
+    document.getElementById("love").scrollIntoView({ behavior: 'smooth' });
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️‍🩹";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 16 + 24 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }, 350);
+}
+</script>
+
+</body>
+</html>
